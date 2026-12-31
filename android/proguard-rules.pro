@@ -1,0 +1,12 @@
+-keep class vn.landroplocal.transfer.Main { *; }
+-keep class vn.landroplocal.transfer.Scan { *; }
+-keep class vn.landroplocal.transfer.Backup { *; }
+-keep class vn.landroplocal.transfer.host.PhoneHostService { *; }
+-keep class vn.landroplocal.transfer.LanValidation { *; }
+-dontwarn com.google.zxing.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+-dontwarn javax.annotation.**
+-dontwarn okhttp3.**
+-dontwarn okio.**

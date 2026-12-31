@@ -1,0 +1,42 @@
+# Build & packaging outputs
+build/
+dist/
+LanDrop.spec
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / agent scratch tooling
+node_modules/
+.agents/
+.unslop-anything/
+skills-lock.json
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Android Gradle & local IDE caches
+android/.gradle/
+android/.kotlin/
+android/build/
+android/local.properties
+*.iml
+.idea/
+.vscode/
+
+# Keystores, certificates & environment secrets
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+
+# OS metadata & logs
+Thumbs.db
+.DS_Store
+*.log

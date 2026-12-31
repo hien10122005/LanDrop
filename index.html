@@ -1,0 +1,1937 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LanDrop 3.4 • Gửi và nhận</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath fill='white' d='M6 15 26 6 18 26 14 17Z'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   1. PRIMITIVE TOKENS
+   ========================================================================== */
+:root {
+  --p-teal-50: #F0FDFA;
+  --p-teal-100: #CCFBF1;
+  --p-teal-200: #99F6E4;
+  --p-teal-500: #14B8A6;
+  --p-teal-600: #0D9488;
+  --p-teal-700: #0F766E;
+  --p-teal-800: #115E59;
+  --p-teal-900: #134E4A;
+
+  --p-slate-50: #F6F8F7;
+  --p-slate-100: #EDF2F0;
+  --p-slate-200: #DCE4E1;
+  --p-slate-300: #C4D0CC;
+  --p-slate-500: #556962;
+  --p-slate-600: #3F534D;
+  --p-slate-800: #182723;
+  --p-slate-900: #0F1D19;
+  --p-white: #FFFFFF;
+
+  --p-red-50: #FEF2F2;
+  --p-red-600: #DC2626;
+  --p-red-700: #B91C1C;
+  --p-red-300: #FCA5A5;
+  --p-amber-50: #FFFBEB;
+  --p-amber-700: #B45309;
+  --p-emerald-500: #10B981;
+
+  --p-space-1: 4px;
+  --p-space-2: 8px;
+  --p-space-3: 12px;
+  --p-space-4: 16px;
+  --p-space-5: 20px;
+  --p-space-6: 24px;
+  --p-space-8: 32px;
+
+  --p-radius-sm: 8px;
+  --p-radius-md: 12px;
+  --p-radius-lg: 16px;
+  --p-radius-xl: 20px;
+  --p-radius-full: 9999px;
+
+  --p-font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --p-font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  --p-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --p-dur: 160ms;
+}
+
+/* ==========================================================================
+   2. SEMANTIC TOKENS & LUCIAN --ux-* TOKEN BRIDGE (Light / Dark)
+   ========================================================================== */
+body {
+  color-scheme: light;
+  --bg-canvas: var(--p-slate-50);
+  --bg-surface: var(--p-white);
+  --bg-subtle: var(--p-slate-100);
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-scrim: rgba(15, 29, 25, 0.45);
+
+  --ink-primary: var(--p-slate-900);
+  --ink-secondary: var(--p-slate-600);
+  --ink-muted: var(--p-slate-500);
+
+  --border-default: var(--p-slate-200);
+  --border-strong: var(--p-slate-300);
+
+  --accent-solid: var(--p-teal-700);
+  --accent-hover: var(--p-teal-800);
+  --accent-ink: var(--p-teal-700);
+  --accent-soft: #E6F6F3;
+  --accent-border: #99E2D8;
+
+  --danger-solid: var(--p-red-600);
+  --danger-ink: var(--p-red-700);
+  --danger-soft: var(--p-red-50);
+
+  --status-ok: var(--p-emerald-500);
+  --focus-ring: var(--p-teal-600);
+
+  --shadow-xs: 0 1px 2px rgba(15, 29, 25, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 29, 25, 0.06), 0 1px 2px rgba(15, 29, 25, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 29, 25, 0.08), 0 2px 6px rgba(15, 29, 25, 0.04);
+  --shadow-lg: 0 20px 50px rgba(15, 29, 25, 0.16);
+
+  /* Lucian UX/UI Prompt theme bridge */
+  --ux-page: var(--bg-canvas);
+  --ux-surface: var(--bg-surface);
+  --ux-surface-2: var(--bg-subtle);
+  --ux-surface-3: var(--border-default);
+  --ux-ink: var(--ink-primary);
+  --ux-ink-2: var(--ink-secondary);
+  --ux-ink-3: var(--ink-muted);
+  --ux-line: rgba(15, 29, 25, 0.09);
+  --ux-line-2: rgba(15, 29, 25, 0.18);
+  --ux-accent: var(--accent-solid);
+  --ux-accent-2: #14B8A6;
+  --ux-accent-soft: var(--accent-soft);
+  --ux-accent-ink: #FFFFFF;
+  --ux-mint: #0F766E;
+  --ux-warn: #D97706;
+  --ux-danger: var(--danger-solid);
+  --ux-shadow: rgba(15, 29, 25, 0.09);
+  --ux-shadow-strong: rgba(15, 29, 25, 0.24);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+body.dark {
+  color-scheme: dark;
+  --bg-canvas: #0B1412;
+  --bg-surface: #121E1B;
+  --bg-subtle: #192925;
+  --bg-glass: rgba(18, 30, 27, 0.88);
+  --bg-scrim: rgba(0, 0, 0, 0.65);
+
+  --ink-primary: #ECF5F2;
+  --ink-secondary: #BDD1CB;
+  --ink-muted: #93ABA4;
+
+  --border-default: #243832;
+  --border-strong: #324C45;
+
+  --accent-solid: #0F766E;
+  --accent-hover: #115E59;
+  --accent-ink: #5EEAD4;
+  --accent-soft: #13312B;
+  --accent-border: #1F5B51;
+
+  --danger-solid: #EF4444;
+  --danger-ink: #FCA5A5;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+
+  --status-ok: #34D399;
+  --focus-ring: #5EEAD4;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+
+  --ux-page: #0B1412;
+  --ux-surface: #121E1B;
+  --ux-surface-2: #192925;
+  --ux-surface-3: #243832;
+  --ux-ink: #ECF5F2;
+  --ux-ink-2: #BDD1CB;
+  --ux-ink-3: #93ABA4;
+  --ux-line: rgba(255, 255, 255, 0.09);
+  --ux-line-2: rgba(255, 255, 255, 0.18);
+  --ux-accent: #2DD4BF;
+  --ux-accent-2: #5EEAD4;
+  --ux-accent-soft: rgba(45, 212, 191, 0.16);
+  --ux-accent-ink: #04241F;
+  --ux-mint: #34D399;
+  --ux-warn: #FBBF24;
+  --ux-danger: #F87171;
+  --ux-shadow: rgba(0, 0, 0, 0.45);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+}
+
+/* ==========================================================================
+   3. COMPONENT TOKENS, .ux BASE & LAYOUT RESET
+   ========================================================================== */
+body {
+  --rail-w: 244px;
+  --header-h: 64px;
+  --card-radius: var(--p-radius-lg);
+  --btn-radius: var(--p-radius-md);
+  --control-h: 42px;
+
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  margin: 0;
+  font: 15px/1.55 var(--p-font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ux, .ux * { box-sizing: border-box; }
+.ux {
+  font-family: inherit;
+  color: var(--ux-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.ux :focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 2px; }
+.ux [hidden] { display: none !important; }
+
+button, input, textarea, select, a {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  min-height: var(--control-h);
+  max-width: 100%;
+  padding: 9px 14px;
+}
+
+button, a, select {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color var(--p-dur) var(--p-ease),
+              border-color var(--p-dur) var(--p-ease),
+              color var(--p-dur) var(--p-ease),
+              transform var(--p-dur) var(--p-ease),
+              box-shadow var(--p-dur) var(--p-ease);
+}
+
+a, button, .row, header, nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button, a {
+  justify-content: center;
+  text-decoration: none;
+}
+
+button:hover, a:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+button:active, a:active { transform: scale(0.985); }
+button:disabled { opacity: 0.52; cursor: not-allowed; transform: none; }
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: var(--accent-solid);
+  color: var(--p-white);
+  border-color: var(--accent-solid);
+  box-shadow: var(--shadow-xs);
+}
+.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--p-white);
+}
+
+.plain {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 8px 12px;
+}
+.plain:hover {
+  background: var(--bg-subtle);
+  border-color: transparent;
+  color: var(--ink-primary);
+}
+
+.push { margin-left: auto; }
+.spread { justify-content: space-between; }
+.wrap { flex-wrap: wrap; }
+.wide { width: 100%; }
+
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+p, h1, h2, h3 { margin: 0; }
+p, small { color: var(--ink-muted); text-wrap: pretty; }
+small { font-size: 13px; }
+h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
+h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
+h3 { font-size: 15px; font-weight: 700; }
+
+input, textarea, select {
+  background: var(--bg-surface);
+  transition: border-color var(--p-dur) var(--p-ease), box-shadow var(--p-dur) var(--p-ease);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-solid) 16%, transparent);
+  outline: none;
+}
+textarea, input { width: 100%; font-size: 15px; }
+textarea { resize: vertical; }
+
+/* ==========================================================================
+   4. SHELL: TOP BAR, DAY-NIGHT SWITCH (#447) & SIDEBAR RAIL
+   ========================================================================== */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-surface);
+}
+
+header, main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--p-space-6);
+}
+
+header { height: var(--header-h); gap: var(--p-space-3); }
+#brand { gap: 10px; }
+#brand svg { width: 32px; height: 32px; }
+#brand strong { font-size: 20px; font-weight: 750; letter-spacing: -0.03em; }
+.verTag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--p-radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
+}
+
+#pageTitle { font-size: 16px; font-weight: 600; color: var(--ink-secondary); margin-left: 4px; }
+
+#status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--p-radius-full);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+#status::before, .dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--status-ok);
+}
+#status:not(.bad)::before {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-ok) 24%, transparent);
+}
+#status.bad {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger-solid) 30%, transparent);
+  color: var(--danger-ink);
+}
+#status.bad::before { background: var(--danger-solid); }
+
+/* Lucian UX/UI Prompt #447 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#447 */
+.u447-slot {
+  position: relative;
+  width: 82px;
+  height: 36px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ux .u447-hit {
+  position: relative;
+  width: 82px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  display: block;
+}
+.ux .u447-hit:hover { background: transparent; border: 0; }
+.ux .u447-hit:active { transform: scale(0.96); }
+.u447-b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176px;
+  height: 74px;
+  border-radius: 37px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #4FA8F7;
+  transform: translate(-50%, -50%) scale(0.45);
+  transform-origin: center;
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.28),
+              inset 0 -1px 2px rgba(255, 255, 255, 0.25),
+              0 0 0 1px rgba(0, 0, 0, 0.08),
+              0 8px 18px -12px rgba(20, 40, 90, 0.5);
+  pointer-events: none;
+}
+.u447-b > * { position: absolute; pointer-events: none; }
+.u447-sky { inset: 0; background: linear-gradient(180deg, #3E97EC, #86C8FF); transition: opacity 0.6s; }
+.u447-ngt { inset: 0; opacity: 0; background: linear-gradient(180deg, #151840, #2C3170); transition: opacity 0.6s; }
+.u447-halo { left: 6px; top: 6px; width: 62px; height: 62px; transition: transform 0.75s var(--ux-spring); }
+.u447-halo i { position: absolute; left: 50%; top: 50%; border-radius: 50%; background: rgba(255, 255, 255, 0.14); transform: translate(-50%, -50%); }
+.u447-halo i:nth-child(1) { width: 96px; height: 96px; }
+.u447-halo i:nth-child(2) { width: 132px; height: 132px; background: rgba(255, 255, 255, 0.09); }
+.u447-halo i:nth-child(3) { width: 170px; height: 170px; background: rgba(255, 255, 255, 0.06); }
+.u447-cl { right: -14px; bottom: -16px; width: 136px; height: 68px; transition: transform 0.6s var(--ux-ease) 0.05s; }
+.u447-cl g { animation: u447-drift 7s ease-in-out infinite alternate; }
+.u447-cl g + g { animation-duration: 5.5s; }
+@keyframes u447-drift { to { transform: translateX(-5px); } }
+.u447-sr { left: 16px; top: 8px; width: 90px; height: 58px; opacity: 0; transform: translateY(-36px); transition: transform 0.6s var(--ux-ease), opacity 0.4s; }
+.u447-sr path, .u447-sr circle { fill: #FFFFFF; stroke: none; transform-box: fill-box; transform-origin: center; animation: u447-tw 2.4s ease-in-out infinite; }
+.u447-sr :nth-child(2n) { animation-delay: -0.8s; }
+.u447-sr :nth-child(3n) { animation-delay: -1.6s; }
+@keyframes u447-tw { 50% { opacity: 0.45; transform: scale(0.7); } }
+.u447-th { left: 6px; top: 6px; width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE27A, #FFC21F 60%, #F2A900); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.28), inset -3px -4px 6px rgba(190, 110, 0, 0.35), inset 3px 3px 5px rgba(255, 255, 255, 0.45); transition: transform 0.75s var(--ux-spring); }
+.u447-th::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F4F3FA, #D6D3E6 65%, #B9B5CF); box-shadow: inset -3px -4px 6px rgba(70, 64, 110, 0.35), inset 3px 3px 5px rgba(255, 255, 255, 0.6); opacity: 0; transition: opacity 0.45s 0.1s; }
+.u447-th svg { position: absolute; inset: 0; width: 62px; height: 62px; stroke: none; }
+.u447-th circle { fill: #A9A4C4; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: opacity 0.3s, transform 0.5s var(--ux-spring); }
+.u447-th circle:nth-child(2) { transition-delay: 0.06s; }
+.u447-th circle:nth-child(3) { transition-delay: 0.12s; }
+.u447-hit[aria-checked="true"] .u447-ngt { opacity: 1; }
+.u447-hit[aria-checked="true"] .u447-halo { transform: translateX(102px); }
+.u447-hit[aria-checked="true"] .u447-th { transform: translateX(102px) rotate(200deg); }
+.u447-hit[aria-checked="true"] .u447-th::before { opacity: 1; }
+.u447-hit[aria-checked="true"] .u447-th circle { opacity: 1; transform: none; transition-delay: 0.25s; }
+.u447-hit[aria-checked="true"] .u447-cl { transform: translateY(56px); transition-delay: 0s; }
+.u447-hit[aria-checked="true"] .u447-sr { opacity: 1; transform: none; transition-delay: 0.15s; }
+
+#rail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rail-w);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 80px 12px 16px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-default);
+  overflow-y: auto;
+}
+
+#rail button {
+  justify-content: flex-start;
+  text-align: left;
+  border: 1px solid transparent;
+  gap: 11px;
+  color: var(--ink-secondary);
+  background: transparent;
+  padding: 10px 12px;
+  min-height: 42px;
+  flex: none;
+  font-weight: 500;
+}
+#rail button:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+#rail [aria-current="page"] {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  font-weight: 700;
+}
+#rail [aria-current="page"]:hover { background: var(--accent-soft); }
+
+.railCap {
+  padding: 6px 12px 4px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.railCap:not(:first-child) {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-default);
+}
+
+#railBase {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#prefs { width: 100%; }
+#railBase > .row {
+  padding: 10px 10px 4px;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+#avatar {
+  color: var(--p-white);
+  background: var(--accent-solid);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+#badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: var(--p-radius-full);
+  padding: 2px 8px;
+  background: var(--accent-solid);
+  color: var(--p-white);
+}
+#myName { display: block; font-size: 13.5px; color: var(--ink-primary); }
+#role { display: block; font-size: 12px; color: var(--ink-muted); }
+
+/* ==========================================================================
+   5. CARDS, WORKSPACE GRID & DROPZONE (#032)
+   ========================================================================== */
+section, aside, form, dialog {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--card-radius);
+  padding: var(--p-space-5);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+#room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 326px;
+  gap: var(--p-space-5);
+  margin: var(--p-space-5) auto 64px;
+  align-items: start;
+}
+#room.guest { display: block; max-width: 880px; }
+#room > div { min-width: 0; }
+#pair { grid-area: 1 / 2; position: sticky; top: calc(var(--header-h) + 20px); }
+
+#intro { margin-bottom: var(--p-space-3); gap: 10px; }
+#identity { font-size: 13.5px; font-weight: 600; color: var(--ink-secondary); }
+#folder {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--ink-primary);
+  padding: 7px 12px;
+  min-height: 36px;
+  font-size: 13px;
+  box-shadow: var(--shadow-xs);
+}
+#folder:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+
+#quick {
+  margin: 0 0 var(--p-space-3);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#quick:empty { display: none; }
+#quick button {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: var(--p-radius-full);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+  overflow-wrap: anywhere;
+}
+#quick [aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-solid);
+  color: var(--accent-ink);
+}
+#quick .plain {
+  background: transparent;
+  box-shadow: none;
+  border: 1px dashed var(--border-strong);
+  color: var(--ink-secondary);
+}
+
+/* Lucian UX/UI Prompt #032 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#032 */
+.zone {
+  position: relative;
+  background: linear-gradient(155deg, var(--bg-surface) 0%, color-mix(in srgb, var(--accent-soft) 58%, var(--bg-surface)) 100%);
+  border: 1px solid transparent;
+  border-radius: 22px;
+  padding: 22px 22px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.5s var(--ux-spring), background-color 0.3s var(--ux-ease), box-shadow 0.35s var(--ux-ease);
+}
+.u032-dash {
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  overflow: visible;
+  pointer-events: none;
+}
+.u032-dash rect {
+  fill: none;
+  stroke: var(--accent-border);
+  stroke-width: 1.75;
+  stroke-dasharray: 8 7;
+  transition: stroke 0.3s var(--ux-ease), stroke-width 0.3s var(--ux-ease);
+}
+.zone:hover .u032-dash rect,
+.zone.over .u032-dash rect {
+  stroke: var(--ux-accent);
+  stroke-width: 2;
+  animation: u032-march 0.9s linear infinite;
+}
+@keyframes u032-march { to { stroke-dashoffset: -30; } }
+.zone.over {
+  transform: scale(1.012);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ux-accent) 16%, transparent), var(--shadow-md);
+}
+.u032-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 16px;
+}
+.u032-orb {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  background: linear-gradient(140deg, #0F766E, #14B8A6);
+  box-shadow: 0 14px 24px -12px rgba(15, 118, 110, 0.72);
+  transition: transform 0.5s var(--ux-spring);
+}
+.u032-orb svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zone:hover .u032-orb { transform: translateY(-3px); }
+.zone.over .u032-orb { transform: translateY(-7px) scale(1.08) rotate(-6deg); }
+
+.zoneHead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.recipientPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--p-radius-md);
+  padding: 3px 4px 3px 12px;
+  box-shadow: var(--shadow-xs);
+  max-width: 100%;
+}
+.recipientPill label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+#to {
+  border: 0;
+  background: transparent;
+  min-height: 34px;
+  padding: 4px 8px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+
+.dropBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: var(--p-radius-full);
+}
+
+#heading { margin-top: 0; }
+#hint { font-size: 14px; margin-top: 4px; max-width: 62ch; color: var(--ink-secondary); }
+
+.actions { position: relative; margin-top: 18px; flex-wrap: wrap; gap: 10px; }
+.actions button { padding: 10px 18px; min-height: 44px; }
+.actions #pick { padding: 10px 22px; }
+
+#editor {
+  position: relative;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-default);
+  animation: fadeLift 180ms var(--p-ease);
+}
+#editor textarea { margin-bottom: 10px; }
+
+#fromExplorer {
+  margin-bottom: var(--p-space-3);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+#fromExplorer p { margin: 6px 0 12px; color: var(--ink-primary); font-weight: 500; }
+
+/* ==========================================================================
+   6. UPLOAD PROGRESS PANEL (#075) & HISTORY FEED + TABS (#416) + EMPTY (#440)
+   ========================================================================== */
+/* Lucian UX/UI Prompt #075 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#075 */
+.u075-pan {
+  position: relative;
+  margin-top: var(--p-space-4);
+  padding: 0;
+  border-radius: 20px;
+  background: var(--ux-surface);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 0 0 1px var(--ux-line), 0 18px 34px -20px var(--ux-shadow-strong);
+  overflow: hidden;
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform 0.5s var(--ux-spring), opacity 0.3s;
+}
+.u075-pan.is-on { transform: none; opacity: 1; }
+.u075-hdWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--accent-soft) 35%, var(--ux-surface));
+  border-bottom: 1px solid var(--ux-line);
+}
+.u075-pan.is-fold .u075-hdWrap { border-bottom-color: transparent; }
+.ux .u075-hd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 44px;
+}
+.ux .u075-hd:hover { background: transparent; border: 0; }
+.u075-ring { position: relative; width: 38px; height: 38px; flex: none; }
+.u075-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); stroke: currentColor; }
+.u075-ring circle { fill: none; stroke-width: 3.5; }
+.u075-ring .t { stroke: var(--ux-surface-3); }
+.u075-ring .p {
+  stroke: var(--ux-accent);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p, 0) * 100);
+  transition: stroke 0.3s, stroke-dashoffset 0.25s linear;
+}
+.u075-ring i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ux-mint);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s, transform 0.45s var(--ux-spring);
+}
+.u075-ring i svg { width: 18px; height: 18px; transform: none; fill: none; stroke: currentColor; stroke-width: 3; }
+.u075-pan.is-done .u075-ring .p { stroke: var(--ux-mint); }
+.u075-pan.is-done .u075-ring i { opacity: 1; transform: none; }
+.u075-ht { flex: 1; min-width: 0; }
+.u075-ht b { display: block; font-size: 14.5px; font-weight: 750; letter-spacing: -0.02em; color: var(--ux-ink); }
+.u075-ht small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--ux-ink-3); font-variant-numeric: tabular-nums; }
+.u075-chev { width: 18px; height: 18px; fill: none; stroke: var(--ux-ink-3); stroke-width: 2.2; transition: transform 0.4s var(--ux-spring); flex: none; }
+.u075-pan.is-fold .u075-chev { transform: rotate(180deg); }
+.u075-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.45s var(--ux-ease); }
+.u075-pan.is-fold .u075-body { grid-template-rows: 0fr; }
+.u075-body > #uploads { min-height: 0; overflow: auto; }
+
+#cancelAll {
+  color: var(--danger-ink);
+  border-color: color-mix(in srgb, var(--danger-solid) 35%, transparent);
+  background: var(--danger-soft);
+  white-space: nowrap;
+  flex: none;
+  min-height: 36px;
+  padding: 6px 12px;
+}
+#cancelAll:hover {
+  border-color: var(--danger-solid);
+  background: color-mix(in srgb, var(--danger-solid) 16%, var(--bg-surface));
+}
+
+#uploads {
+  margin: 0;
+  padding: 0 12px;
+  max-height: min(44vh, 480px);
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+}
+#uploads:empty { display: none; }
+#uploads .u075-f {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border: 0;
+  border-top: 1px solid var(--ux-line);
+  border-radius: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#uploads .u075-f:first-child { border-top: 0; }
+.u075-ic {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--c, var(--accent-solid));
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.u075-fx { flex: 1; min-width: 0; }
+.u075-fx > b { display: block; font-size: 13.5px; font-weight: 680; overflow-wrap: anywhere; color: var(--ux-ink); }
+.u075-bar { display: block; height: 5px; margin: 7px 0 6px; border-radius: 99px; background: var(--ux-surface-3); overflow: hidden; }
+.u075-bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--ux-accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 0.16s linear, background-color 0.3s; }
+.u075-f .row { gap: 8px; }
+.u075-f .row small { font-size: 12px; color: var(--ux-ink-3); }
+.u075-f .row button { min-height: 32px; padding: 4px 10px; font-size: 12.5px; }
+
+.history {
+  margin-top: var(--p-space-4);
+  padding: 16px var(--p-space-5) var(--p-space-5);
+}
+
+/* Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 */
+.u416-tl {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ux-surface-2);
+  box-shadow: inset 0 0 0 1px var(--ux-line);
+  margin-bottom: var(--p-space-3);
+  gap: 2px;
+  overflow-x: auto;
+}
+.u416-th {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: var(--l, 4px);
+  right: var(--r, auto);
+  border-radius: 10px;
+  background: var(--ux-surface);
+  box-shadow: 0 0 0 1px var(--ux-line), 0 1px 2px var(--ux-shadow), 0 6px 14px -8px var(--ux-shadow-strong);
+  transition: left var(--tl, 0.5s) cubic-bezier(0.3, 1.25, 0.45, 1),
+              right var(--tr, 0.5s) cubic-bezier(0.3, 1.25, 0.45, 1);
+  pointer-events: none;
+}
+.ux .u416-tab {
+  position: relative;
+  z-index: 1;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ux-ink-3);
+  white-space: nowrap;
+  flex: none;
+  transition: color 0.25s;
+}
+.ux .u416-tab:hover { background: none; border: 0; color: var(--ux-ink-2); }
+.ux .u416-tab:active { transform: none; }
+.ux .u416-tab[aria-selected="true"] { color: var(--ux-ink); font-weight: 700; }
+
+@keyframes u416-slide {
+  from { opacity: 0; transform: translateX(calc(var(--d, 1) * 14px)); }
+  to { opacity: 1; transform: none; }
+}
+#items.is-slide > .line {
+  animation: u416-slide 0.28s cubic-bezier(0.3, 1.25, 0.45, 1) both;
+}
+
+#tools { margin-bottom: 8px; gap: 10px; }
+#search { font-size: 14px; flex: 1; min-width: 0; }
+
+.line {
+  border-top: 1px solid var(--border-default);
+  margin-top: 10px;
+  padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+#items > .line:first-child { border-top: 0; margin-top: 4px; padding-top: 6px; }
+
+#items .line.row { flex-wrap: wrap; gap: 12px; }
+.entry { min-width: 140px; flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry b { font-weight: 650; color: var(--ink-primary); }
+.entry small { display: block; margin-top: 3px; color: var(--ink-muted); }
+
+.filetype {
+  padding: 7px 6px;
+  min-width: 48px;
+  text-align: center;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  border-radius: var(--p-radius-sm);
+}
+.filetype[data-kind="txt"] { background: var(--bg-subtle); color: var(--ink-secondary); border-color: var(--border-default); }
+.filetype[data-kind="img"] { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+.filetype[data-kind="vid"] { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+body.dark .filetype[data-kind="img"] { background: #133529; color: #6EE7B7; border-color: #1E5945; }
+body.dark .filetype[data-kind="vid"] { background: #172542; color: #93C5FD; border-color: #283D6B; }
+
+#items .hash { border-top: 0; padding: 4px 0 0; margin: 0; }
+#items .hash summary { font-size: 12px; font-weight: 500; color: var(--ink-muted); cursor: pointer; padding: 2px 0; }
+#items .hash span { display: block; margin-top: 4px; font-family: var(--p-font-mono); font-size: 11.5px; color: var(--ink-secondary); background: var(--bg-subtle); padding: 6px 8px; border-radius: 6px; }
+
+.retract {
+  color: var(--danger-ink);
+  border-color: var(--border-default);
+  background: transparent;
+  min-height: 36px;
+  padding: 6px 12px;
+}
+.retract:hover {
+  border-color: var(--danger-solid);
+  background: var(--danger-soft);
+}
+
+.expandDir {
+  flex: 1;
+  min-width: 140px;
+  justify-content: flex-start;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+.expandDir:hover { background: none; color: var(--accent-ink); }
+.openDir svg, .expandDir svg {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  stroke: #B45309;
+  fill: #FDE68A;
+  background: #FEF3C7;
+  border-radius: 10px;
+}
+body.dark .openDir svg, body.dark .expandDir svg {
+  stroke: #FBBF24;
+  fill: #78350F;
+  background: #3B2609;
+}
+.expandDir small { display: block; font-weight: 400; margin-top: 2px; color: var(--ink-muted); }
+.expandDir[aria-expanded="true"] b { color: var(--accent-ink); }
+
+.downloadFolder {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-border);
+  min-height: 38px;
+}
+.downloadFolder:hover {
+  background: color-mix(in srgb, var(--accent-solid) 15%, var(--bg-surface));
+  border-color: var(--accent-solid);
+}
+
+.contents {
+  margin: 8px 0 6px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent-border);
+  max-height: 360px;
+  overflow: auto;
+}
+.contents > .line { margin-top: 6px; padding: 8px 0; }
+.contents .filetype { display: none; }
+.contents .entry { font-size: 14px; }
+.contents .row a, .contents .row button { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+
+/* Lucian UX/UI Prompt #440 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#440 */
+.empty.u440 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 16px 22px;
+}
+.u440-il { width: 136px; height: 102px; overflow: visible; animation: u440-float 3.2s ease-in-out infinite; stroke: none; }
+@keyframes u440-float { 50% { transform: translateY(-5px); } }
+.u440-il .sh { fill: var(--ux-ink); opacity: 0.08; transform-box: fill-box; transform-origin: center; animation: u440-sh 3.2s ease-in-out infinite; }
+@keyframes u440-sh { 50% { transform: scaleX(0.86); opacity: 0.05; } }
+.u440-il .bk { fill: color-mix(in srgb, var(--ux-accent) 36%, var(--ux-surface)); }
+.u440-il .fr { fill: var(--ux-accent); }
+.u440-il .fh { fill: #FFFFFF; opacity: 0.2; }
+.u440-il .sp { fill: var(--ux-warn); transform-box: fill-box; transform-origin: center; animation: u440-tw 2.4s ease-in-out infinite; }
+.u440-il .sp:nth-of-type(2) { animation-delay: -0.8s; fill: var(--ux-mint); }
+.u440-il .sp:nth-of-type(3) { animation-delay: -1.6s; fill: var(--ux-accent-2); }
+@keyframes u440-tw { 0%, 100% { transform: scale(0.6); opacity: 0.35; } 50% { transform: scale(1); opacity: 1; } }
+.empty.u440 b { display: block; margin-top: 10px; font-size: 16px; font-weight: 700; color: var(--ux-ink); }
+.empty.u440 p { margin-top: 4px; font-size: 13.5px; color: var(--ux-ink-3); }
+.ux .u440-go {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ux-accent);
+  color: var(--ux-accent-ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 20px -12px var(--ux-accent);
+  transition: transform 0.45s cubic-bezier(0.34, 1.7, 0.5, 1), box-shadow 0.2s;
+}
+.ux .u440-go:hover { transform: scale(1.03); background: var(--ux-accent); color: var(--ux-accent-ink); }
+.ux .u440-go:active { transform: scale(0.95); transition-duration: 0.1s; }
+.ux .u440-go svg { width: 15px; height: 15px; }
+
+/* ==========================================================================
+   7. RIGHT PAIRING PANEL (#pair, #008 COPY) & LOGIN FORM (#406 PIN)
+   ========================================================================== */
+#pair h2 { margin-bottom: 4px; }
+#pair p { font-size: 13.5px; }
+.qrWrap {
+  margin: 14px auto;
+  padding: 12px;
+  background: var(--p-white);
+  border: 1px solid var(--border-default);
+  border-radius: var(--p-radius-md);
+  width: fit-content;
+  box-shadow: var(--shadow-xs);
+}
+#qr { display: block; width: 186px; height: 186px; aspect-ratio: 1 / 1; max-width: 100%; border-radius: 6px; object-fit: contain; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin: 16px 0 12px;
+}
+.divider::before, .divider::after { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
+
+/* Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008 */
+.u008-inline { position: relative; width: 100%; margin-top: 10px; }
+.u008-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 52px;
+  padding: 0 6px 0 14px;
+  gap: 8px;
+  border-radius: 15px;
+  background: var(--ux-surface-2);
+  box-shadow: 0 0 0 1px var(--ux-line-2), 0 12px 24px -18px var(--ux-shadow-strong);
+  overflow: visible;
+  transition: box-shadow 0.45s var(--ux-ease);
+}
+.u008-code {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--p-font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ux-ink);
+}
+#url { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u008-code::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--ux-mint) 32%, transparent) 50%, transparent 80%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.u008-inline.is-copied .u008-code::after { animation: u008-sweep 0.7s var(--ux-ease); }
+@keyframes u008-sweep { to { transform: translateX(110%); } }
+.ux .u008-btn {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  border: 0;
+  padding: 0;
+  border-radius: 11px;
+  background: var(--ux-surface);
+  color: var(--ux-ink-2);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 1px var(--ux-line);
+  transition: background-color 0.35s var(--ux-ease), color 0.35s var(--ux-ease), transform 0.45s var(--ux-spring);
+}
+.ux .u008-btn:hover { background: var(--ux-surface-3); color: var(--ux-ink); border: 0; }
+.ux .u008-btn:active { transform: scale(0.88); }
+.u008-btn svg {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  transition: opacity 0.25s var(--ux-ease), transform 0.5s var(--ux-spring);
+}
+.u008-ok { opacity: 0; transform: scale(0.4) rotate(-30deg); }
+.u008-ok path { stroke-width: 2.6; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset 0.4s var(--ux-ease) 0.1s; }
+.u008-inline.is-copied .u008-btn { background: var(--ux-mint); color: var(--ux-accent-ink); }
+.u008-inline.is-copied .u008-cp { opacity: 0; transform: scale(0.4) rotate(30deg); }
+.u008-inline.is-copied .u008-ok { opacity: 1; transform: none; }
+.u008-inline.is-copied .u008-ok path { stroke-dashoffset: 0; }
+.u008-inline.is-copied .u008-box {
+  box-shadow: 0 0 0 1.5px var(--ux-mint), 0 0 0 5px color-mix(in srgb, var(--ux-mint) 16%, transparent);
+}
+.u008-tip {
+  position: absolute;
+  right: 0;
+  top: -40px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--ux-ink);
+  color: var(--ux-page);
+  font-size: 12.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.8);
+  transform-origin: 80% 100%;
+  transition: opacity 0.25s var(--ux-ease), transform 0.5s var(--ux-spring);
+}
+.u008-tip::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  background: inherit;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.u008-inline.is-copied .u008-tip { opacity: 1; transform: none; }
+
+.pin {
+  padding: 10px 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--p-radius-md);
+  margin-top: 10px;
+}
+.pin b { font-size: 12px; letter-spacing: 0.08em; color: var(--ink-secondary); }
+.pin code { font: 700 22px var(--p-font-mono); letter-spacing: 4px; color: var(--accent-ink); }
+
+#check { margin-top: 8px; color: var(--accent-ink); }
+#peers a { margin-top: 8px; }
+.tip { margin-top: 12px; font-size: 12.5px; line-height: 1.5; }
+
+form#login {
+  max-width: 440px;
+  width: 94%;
+  margin: 7vh auto;
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+}
+.loginHead { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.loginHead svg { width: 38px; height: 38px; flex: none; }
+form#login p { margin: 4px 0 20px; font-size: 14px; }
+form#login label { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-secondary); }
+form#login input:not(.u406-in):not(.u406-native) { margin: 6px 0 18px; }
+
+/* Lucian UX/UI Prompt #406 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#406 */
+.u406-inline { position: relative; margin: 8px 0 20px; max-width: 100%; }
+.u406-wrap { position: relative; width: 100%; }
+.u406-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.001;
+  z-index: 1;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-height: 54px;
+}
+.u406-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 312px;
+}
+.u406-row.is-shake { animation: u406-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes u406-shake {
+  15% { transform: translateX(-8px); }
+  35% { transform: translateX(7px); }
+  55% { transform: translateX(-4px); }
+  75% { transform: translateX(2px); }
+}
+.u406-b {
+  position: relative;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--ux-surface-2);
+  box-shadow: inset 0 0 0 1px var(--ux-line-2);
+  transition: box-shadow 0.2s, background 0.3s, transform 0.55s var(--ux-spring), opacity 0.3s;
+  transition-delay: 0s, 0s, calc(var(--d, 0) * 35ms), calc(var(--d, 0) * 35ms);
+}
+.u406-b:hover { box-shadow: inset 0 0 0 1px var(--ux-ink-3); }
+.u406-b.is-fill { background: var(--ux-surface); box-shadow: inset 0 0 0 1px var(--ux-ink-3); }
+.u406-b.is-cur { background: var(--ux-surface); box-shadow: inset 0 0 0 1.5px var(--ux-accent), 0 0 0 4px var(--ux-accent-soft); }
+.ux .u406-in {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: center;
+  font-size: 22px;
+  color: transparent;
+  caret-color: var(--ux-accent);
+  outline: none;
+  box-shadow: none;
+}
+.ux .u406-in:focus { box-shadow: none; border: 0; }
+.ux .u406-in:focus-visible { outline: none; }
+.u406-g {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--ux-ink);
+  pointer-events: none;
+}
+.u406-g.is-pop { animation: u406-pop 0.45s var(--ux-spring); }
+@keyframes u406-pop { from { opacity: 0; transform: translateY(10px) scale(0.4); } }
+.u406-row.is-err .u406-b { box-shadow: inset 0 0 0 1.5px var(--ux-danger); background: color-mix(in srgb, var(--ux-danger) 8%, var(--ux-surface)); }
+.u406-row.is-busy .u406-b { animation: u406-wave 0.8s var(--ux-ease) infinite; animation-delay: calc(var(--i) * 70ms); }
+@keyframes u406-wave { 40% { transform: translateY(-4px); } }
+.u406-row.is-merge .u406-b { transform: translateX(var(--mx)) scale(0.35); opacity: 0; background: var(--ux-mint); box-shadow: none; }
+.u406-row.is-merge .u406-g { opacity: 0; transition: opacity 0.15s; }
+.u406-ck {
+  position: absolute;
+  left: 156px;
+  top: 27px;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  opacity: 0;
+  transform: scale(0.2);
+  pointer-events: none;
+  transition: transform 0.6s var(--ux-spring) 0.18s, opacity 0.2s 0.18s;
+}
+.u406-ck circle { fill: var(--ux-mint); stroke: none; }
+.u406-ck path {
+  fill: none;
+  stroke: var(--ux-accent-ink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  transition: stroke-dashoffset 0.45s var(--ux-ease) 0.4s;
+}
+.u406-row.is-merge + .u406-ck { opacity: 1; transform: none; }
+.u406-row.is-merge + .u406-ck path { stroke-dashoffset: 0; }
+.u406-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ==========================================================================
+   8. TOOL PAGES (#toolPanel)
+   ========================================================================== */
+#toolPanel {
+  max-width: 920px;
+  margin: var(--p-space-5) auto 64px;
+  padding: var(--p-space-6);
+}
+#toolPanel #hideTools {
+  display: inline-flex;
+  padding: 4px 10px 4px 4px;
+  min-height: 34px;
+  margin-bottom: 8px;
+  color: var(--accent-ink);
+}
+#toolPanel h2 { font-size: 22px; margin: 4px 0 14px; letter-spacing: -0.02em; }
+#toolPanel p { margin: 10px 0; line-height: 1.6; }
+#toolPanel #feedback:not(:empty) {
+  padding: 10px 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  border-radius: var(--p-radius-md);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+#toolPanel #diagBox {
+  padding: 14px 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--p-radius-md);
+  white-space: pre-line;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+#rights { margin-top: 16px; }
+#rights .line {
+  padding: 14px 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--p-radius-md);
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#rights .row { gap: 8px; flex-wrap: wrap; }
+#toolPanel textarea { margin-top: 8px; margin-bottom: 10px; }
+#toolPanel select { margin: 4px 0; }
+#libHint {
+  padding: 10px 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--p-radius-md);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+#libRows { margin-top: 18px; }
+#libRows > .row { padding: 12px 0; margin: 0; border-top: 1px solid var(--border-default); }
+#libRows .openDir {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  gap: 12px;
+}
+#toolPanel #libZip {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-border);
+}
+.speedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.speedCard {
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--p-radius-md);
+}
+.speedCard label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+
+/* ==========================================================================
+   9. DIALOGS, STACKING TOASTS (#435) & ANIMATION
+   ========================================================================== */
+dialog {
+  max-width: 440px;
+  width: 94%;
+  padding: var(--p-space-6);
+  box-shadow: var(--shadow-lg);
+}
+dialog::backdrop {
+  background: var(--bg-scrim);
+  backdrop-filter: blur(4px);
+}
+dialog[open] { animation: fadeLift 180ms var(--p-ease); }
+dialog p { margin: 10px 0 14px; font-size: 14px; }
+dialog input { margin: 6px 0 14px; }
+dialog button { margin-top: 8px; }
+#quit { color: var(--danger-ink); border-color: color-mix(in srgb, var(--danger-solid) 35%, transparent); }
+#quit:hover { background: var(--danger-soft); }
+
+#previewDialog { max-width: min(940px, 96vw); width: 94%; padding: 20px; }
+#previewBody {
+  margin: 14px 0;
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--p-radius-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#previewBody img, #previewBody video { max-width: 100%; max-height: 66vh; border-radius: 8px; display: block; }
+#previewBody audio { width: 100%; margin: 16px; }
+#previewBody iframe { width: 100%; height: 65vh; border: 0; border-radius: 8px; background: #fff; }
+#previewBody pre {
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  font: 13px/1.6 var(--p-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink-primary);
+}
+#previewTitle { overflow-wrap: anywhere; min-width: 0; flex: 1; }
+
+#err { color: var(--danger-ink); overflow-wrap: anywhere; font-weight: 600; }
+#err:not(:empty) { margin-top: 12px; }
+
+/* Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 */
+.u435-rg {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: min(340px, calc(100vw - 24px));
+  height: 76px;
+  z-index: 999;
+  pointer-events: none;
+}
+.u435-rg:empty { display: none; }
+.u435-t {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 0 14px;
+  border-radius: 16px;
+  background: var(--ux-surface);
+  box-shadow: 0 0 0 1px var(--ux-line-2), 0 14px 30px -14px var(--ux-shadow-strong), 0 2px 6px -2px var(--ux-shadow);
+  transform-origin: 50% 100%;
+  transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(var(--s, 1));
+  opacity: var(--o, 1);
+  transition: transform 0.62s cubic-bezier(0.3, 1.42, 0.52, 1), opacity 0.3s var(--ux-ease);
+  touch-action: pan-y;
+  user-select: none;
+  pointer-events: auto;
+  cursor: grab;
+}
+body.dark .u435-t { background: var(--ux-surface-2); }
+.u435-t.is-drag { transition: opacity 0.3s var(--ux-ease); cursor: grabbing; }
+.u435-t > * { transition: opacity 0.25s var(--ux-ease); }
+.u435-t.is-back > * { opacity: 0; }
+.u435-ic { position: relative; flex: none; width: 22px; height: 22px; }
+.u435-ic > span { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; background: var(--ux-mint); color: var(--ux-accent-ink); }
+.u435-ic svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.8; }
+.u435-ic .ok path { stroke-dasharray: 18; stroke-dashoffset: 18; animation: u435-draw 0.4s var(--ux-ease) 0.22s forwards; }
+.u435-t.is-in .u435-ic .ok { animation: u435-pop 0.5s cubic-bezier(0.34, 1.7, 0.5, 1) 0.08s both; }
+@keyframes u435-draw { to { stroke-dashoffset: 0; } }
+@keyframes u435-pop { from { transform: scale(0.3); } }
+.u435-tx { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--ux-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ux .u435-x { flex: none; width: 28px; height: 28px; min-height: 28px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; background: none; color: var(--ux-ink-3); }
+.ux .u435-x:hover { background: var(--ux-surface-2); color: var(--ux-ink); border: 0; }
+.u435-x svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.u435-pb { position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; border-radius: 2px; overflow: hidden; }
+.u435-pb i { display: block; height: 100%; border-radius: inherit; background: var(--ux-mint); opacity: 0.78; transform-origin: 0 50%; animation: u435-pb linear forwards; }
+@keyframes u435-pb { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.u435-rg.is-paused .u435-pb i { animation-play-state: paused; }
+
+#packing {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  background: var(--accent-solid);
+  color: var(--p-white);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  border-radius: var(--p-radius-full);
+  font-weight: 600;
+  width: max-content;
+  max-width: 94%;
+}
+
+@keyframes fadeLift {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, .ux, .ux *, .ux *::before, .ux *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .u435-pb { display: none; }
+}
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS (1061px+, <=1060px, <=780px, <=400px)
+   ========================================================================== */
+@media (min-width: 1061px) {
+  body.online { padding-left: var(--rail-w); }
+  .online .bar { z-index: 13; }
+  .online #rail { z-index: 11; }
+  .online #brand { position: fixed; top: 16px; left: 18px; z-index: 14; }
+  .online #settings, #toolsBtn, #dismiss { display: none; }
+}
+
+@media (min-width: 1061px) and (max-width: 1240px) {
+  body { --rail-w: 212px; }
+  #room { grid-template-columns: minmax(0, 1fr) 292px; gap: 16px; }
+  header, main { padding: 0 18px; }
+}
+
+@media (max-width: 1060px) {
+  #rail {
+    display: none;
+    padding: 16px 14px 20px;
+    width: min(292px, 86vw);
+    box-shadow: var(--shadow-lg);
+  }
+  body.menuOpen #rail { display: flex; }
+  #scrim { position: fixed; inset: 0; z-index: 11; background: var(--bg-scrim); backdrop-filter: blur(2px); }
+  #rail #dismiss { display: flex; }
+  #toolsBtn { order: -1; padding: 8px; }
+  #pageTitle { display: none; }
+  #room { grid-template-columns: minmax(0, 1fr) 292px; }
+  #toolPanel { margin: 16px auto; padding: 20px; }
+}
+
+@media (max-width: 780px) {
+  header, main { padding: 0 12px; }
+  header { height: 56px; gap: 6px; }
+  body { --header-h: 56px; }
+  header button:not(.u447-hit) { padding: 7px; min-height: 38px; }
+  #brand { gap: 7px; min-width: 0; }
+  #brand svg { width: 28px; height: 28px; }
+  #brand strong { font-size: 18px; }
+  form#login { padding: 22px 18px; }
+  #room:not(.guest):not([hidden]) { display: flex; flex-direction: column; }
+  #room { margin-top: 14px; gap: 14px; }
+  #room > div, #pair { width: 100%; position: static; }
+  #pair { order: 2; }
+  #status { font-size: 0; padding: 7px; gap: 0; }
+  #status::before { margin-right: 0; }
+  .u435-rg { right: 12px; left: 12px; bottom: 14px; width: auto; }
+  .zone { padding: 16px; }
+  .u032-hero { flex-direction: column; gap: 10px; }
+  .u032-orb { width: 46px; height: 46px; border-radius: 14px; }
+  .recipientPill { min-width: 0; max-width: 100%; }
+  #to { min-width: 0; }
+  .dropBadge { font-size: 11.5px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .actions #pick { grid-column: 1 / -1; }
+  .actions button:only-child { grid-column: 1 / -1; }
+  .history { padding: 14px 12px 16px; }
+  .u416-tl { display: flex; width: 100%; }
+  .ux .u416-tab { flex: 1; font-size: 13px; padding: 0 8px; }
+  .filetype { display: none; }
+  #items .folderRow { flex-direction: row; align-items: center; }
+  #items .expandDir { flex-basis: 100%; }
+  #items .downloadFolder { flex: 1; }
+  #items .retract { width: auto; }
+  #libRows .openDir { min-width: 100%; }
+  #libRows .row .downloadFolder { width: 100%; }
+}
+
+@media (max-width: 400px) {
+  .verTag { display: none; }
+  header { gap: 4px; }
+  .u447-slot, .ux .u447-hit { width: 72px; height: 34px; min-height: 34px; }
+  .u447-b { transform: translate(-50%, -50%) scale(0.40); }
+  .u406-row { gap: 6px; }
+  .u406-b, .ux .u406-in { height: 48px; min-height: 48px; }
+  .u406-ck { left: 50%; top: 24px; }
+}
+</style>
+
+<div class="bar">
+  <header>
+    <button id="toolsBtn" class="plain" aria-label="Mở thanh công cụ" aria-expanded="false" aria-controls="rail" data-icon="menu" hidden></button>
+    <div id="brand" class="row">
+      <svg viewBox="0 0 32 32" style="stroke:none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0F766E"/>
+        <path fill="#FFFFFF" d="M6 15 26 6 18 26 14 17Z"/>
+        <path fill="#99F6E4" d="M14 17 26 6 12 16Z"/>
+      </svg>
+      <strong>LanDrop</strong>
+      <span class="verTag">3.4</span>
+    </div>
+    <b id="pageTitle" hidden>Gửi và nhận</b>
+    <span id="status" class="push">Đang kết nối</span>
+    <div class="ux u447-slot" title="Đổi giao diện sáng tối">
+      <button type="button" id="themeQuick" class="u447-hit" role="switch" aria-checked="false" aria-label="Đổi giao diện sáng tối">
+        <span class="u447-b" aria-hidden="true">
+          <span class="u447-sky"></span>
+          <span class="u447-ngt"></span>
+          <svg class="u447-sr" viewBox="0 0 90 58"><path d="M14 9Q14 14 19 14Q14 14 14 19Q14 14 9 14Q14 14 14 9Z"/><path d="M42 6Q42 10 46 10Q42 10 42 14Q42 10 38 10Q42 10 42 6Z"/><path d="M28 31Q28 35 32 35Q28 35 28 39Q28 35 24 35Q28 35 28 31Z"/><path d="M60 23Q60 26 63 26Q60 26 60 29Q60 26 57 26Q60 26 60 23Z"/><circle cx="7" cy="31" r="1.3"/><circle cx="50" cy="42" r="1.1"/><circle cx="68" cy="10" r="1.3"/><circle cx="36" cy="51" r="1"/><circle cx="76" cy="38" r="1"/></svg>
+          <span class="u447-halo"><i></i><i></i><i></i></span>
+          <svg class="u447-cl" viewBox="0 0 136 68"><g fill="#CFE7FF"><circle cx="34" cy="46" r="18"/><circle cx="58" cy="36" r="20"/><circle cx="86" cy="40" r="18"/><circle cx="110" cy="28" r="21"/><circle cx="132" cy="40" r="18"/></g><g fill="#FFFFFF"><circle cx="22" cy="60" r="16"/><circle cx="46" cy="52" r="18"/><circle cx="74" cy="56" r="18"/><circle cx="98" cy="46" r="19"/><circle cx="124" cy="54" r="19"/></g></svg>
+          <span class="u447-th"><svg viewBox="0 0 62 62"><circle cx="22" cy="24" r="6.5"/><circle cx="40" cy="38" r="8"/><circle cx="39" cy="18" r="3.6"/></svg></span>
+        </span>
+      </button>
+    </div>
+    <button class="plain" id="settings" aria-label="Cài đặt" title="Cài đặt" data-icon="settings"></button>
+  </header>
+</div>
+
+<div id="scrim" hidden></div>
+<div id="rail" role="navigation" aria-label="Điều hướng" hidden>
+  <div class="railCap">Không gian làm việc<button class="plain" id="dismiss" aria-label="Đóng menu" data-icon="close"></button></div>
+  <button data-page="transfer" data-icon="swap" aria-current="page">Gửi và nhận<span id="badge" hidden></span></button>
+  <button data-page="library" data-icon="folder">Thư mục chung</button>
+  <button data-page="clipboard" data-icon="clip">Clipboard</button>
+  <button data-page="backup" data-icon="cloud">Sao lưu ảnh</button>
+  <div class="railCap">Quản lý</div>
+  <button data-page="net" data-icon="devices">Thiết bị và quyền</button>
+  <button data-page="speed" data-icon="speed">Tốc độ truyền</button>
+  <div id="railBase">
+    <button id="prefs" data-icon="settings">Cài đặt</button>
+    <div class="row">
+      <span id="avatar"></span>
+      <div><b id="myName"></b><small id="role"></small></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div id="err" role="alert"></div>
+  <form hidden id="login">
+    <div class="loginHead">
+      <svg viewBox="0 0 32 32" style="stroke:none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0F766E"/>
+        <path fill="#FFFFFF" d="M6 15 26 6 18 26 14 17Z"/>
+        <path fill="#99F6E4" d="M14 17 26 6 12 16Z"/>
+      </svg>
+      <h1>Kết nối với máy tính</h1>
+    </div>
+    <p>Nhập mã PIN 6 số hiển thị trên màn hình LanDrop của máy chủ.</p>
+    <label for="device">Tên thiết bị của bạn</label>
+    <input required id="device" maxlength="36">
+    <label id="pinLabel" for="pin">Mã PIN</label>
+    <!-- Lucian UX/UI Prompt #406 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#406 -->
+    <div class="ux u406-inline" id="pinBox">
+      <div class="u406-wrap">
+        <input required id="pin" class="u406-native" tabindex="-1" pattern="[0-9]{6}" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-labelledby="pinLabel">
+        <div class="u406-row" id="pinRow" role="group" aria-label="Mã PIN 6 số"></div>
+        <svg class="u406-ck" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30"/><path d="M18 30.5l8 8L42.5 22"/></svg>
+      </div>
+      <p class="u406-live" id="pinLive" role="status"></p>
+    </div>
+    <button id="loginBtn" class="primary wide" type="submit">Kết nối</button>
+  </form>
+
+  <div hidden id="room">
+    <aside id="pair" hidden>
+      <h2>Kết nối thiết bị</h2>
+      <p>Android mở LanDrop để quét mã TLS. iPhone dùng Camera và mở Safari.</p>
+      <div class="qrWrap"><img id="qr" width="186" height="186" alt="Quét để kết nối với máy tính"></div>
+      <button class="wide" id="android" data-icon="down">Tải ứng dụng Android</button>
+      <div class="divider">Hoặc nhập PIN trên máy khác</div>
+      <p>Mở địa chỉ này trên trình duyệt rồi nhập PIN:</p>
+      <!-- Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008 -->
+      <div class="ux u008-inline" id="copyCard">
+        <div class="u008-box">
+          <code class="u008-code"><span id="url"></span></code>
+          <button id="copy" class="u008-btn" type="button" aria-label="Sao chép địa chỉ kết nối" title="Sao chép địa chỉ">
+            <svg class="u008-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
+            <svg class="u008-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>
+          </button>
+          <span class="u008-tip" role="status"></span>
+        </div>
+      </div>
+      <div class="pin row spread"><b>MÃ PIN</b><code id="code"></code></div>
+      <button class="plain wide" id="check">Kiểm tra kết nối & quyền</button>
+      <div id="peers"></div>
+      <div class="line">
+        <h3>Đang kết nối</h3>
+        <div id="devices"></div>
+      </div>
+      <p class="tip">Kết nối qua app Android dùng TLS. Web dùng HTTP, chỉ sử dụng trong mạng nội bộ tin cậy.</p>
+    </aside>
+
+    <div>
+      <div class="row spread wrap" id="intro">
+        <span id="identity"></span>
+        <button id="folder" class="plain" data-icon="folder" hidden><span>Mở thư mục nhận</span></button>
+      </div>
+
+      <section id="fromExplorer" hidden>
+        <h2>File từ Explorer</h2>
+        <p id="fileNames"></p>
+        <div class="row">
+          <button id="confirmShare" class="primary">Gửi</button>
+          <button id="skipShare">Bỏ qua</button>
+        </div>
+      </section>
+
+      <div id="quick"></div>
+
+      <!-- Lucian UX/UI Prompt #032 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#032 -->
+      <div class="zone ux" id="drop">
+        <svg class="u032-dash" aria-hidden="true"><rect width="100%" height="100%" rx="21"/></svg>
+        <div class="zoneHead">
+          <div class="recipientPill">
+            <label for="to">Gửi đến</label>
+            <select id="to"></select>
+          </div>
+          <span class="dropBadge">Kéo thả file hoặc cả thư mục · Ctrl+V ảnh</span>
+        </div>
+        <div class="u032-hero">
+          <span class="u032-orb" aria-hidden="true">
+            <svg viewBox="0 0 28 28"><path d="M8.5 20.5H7a5 5 0 0 1-.6-10 7 7 0 0 1 13.4-1.6A5.5 5.5 0 0 1 21 20.5h-1.5M14 13v10M10.5 16.5L14 13l3.5 3.5"/></svg>
+          </span>
+          <div>
+            <h1 id="heading">Gửi file</h1>
+            <p id="hint"></p>
+          </div>
+        </div>
+        <div class="row actions">
+          <button id="pick" class="primary" data-icon="up">Chọn file</button>
+          <button id="directory" data-icon="folder">Thư mục</button>
+          <button id="write" data-icon="text">Văn bản</button>
+        </div>
+        <input hidden id="file" type="file" multiple>
+        <input hidden id="tree" type="file" webkitdirectory multiple>
+        <div hidden id="editor">
+          <textarea id="msg" aria-label="Văn bản" rows="3" maxlength="20000" placeholder="Nhập nội dung hoặc dán liên kết…"></textarea>
+          <button class="primary" id="send">Gửi văn bản</button>
+        </div>
+      </div>
+
+      <!-- Lucian UX/UI Prompt #075 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#075 -->
+      <section id="queuePanel" class="ux u075-pan" hidden aria-label="Tiến trình gửi file">
+        <div id="queueBar" class="u075-hdWrap">
+          <button id="queueFold" class="u075-hd" type="button" aria-expanded="true" aria-label="Thu gọn hoặc mở rộng hàng đợi gửi file">
+            <span class="u075-ring" id="queueRing" aria-hidden="true">
+              <svg viewBox="0 0 38 38"><circle class="t" cx="19" cy="19" r="16"/><circle class="p" cx="19" cy="19" r="16" pathLength="100"/></svg>
+              <i><svg viewBox="0 0 18 18"><path d="M4 9.4l3.2 3.2L14 5.6"/></svg></i>
+            </span>
+            <span class="u075-ht" aria-live="polite"><b id="queueTotal"></b><small id="queueInfo"></small></span>
+            <svg class="u075-chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 7l4 4 4-4"/></svg>
+          </button>
+          <button id="cancelAll" type="button">Hủy tất cả</button>
+        </div>
+        <div class="u075-body">
+          <div id="uploads" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="history ux">
+        <!-- Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 -->
+        <nav class="u416-tl" id="historyTabs" role="tablist" aria-label="Phân loại lịch sử">
+          <span class="u416-th" id="tabThumb" aria-hidden="true"></span>
+          <button id="inbox" class="u416-tab" type="button" role="tab" aria-selected="true" tabindex="0">Đã nhận</button>
+          <button id="outbox" class="u416-tab" type="button" role="tab" aria-selected="false" tabindex="-1">Đã gửi</button>
+          <button id="all" class="u416-tab" type="button" role="tab" aria-selected="false" tabindex="-1">Tất cả</button>
+        </nav>
+        <div class="row" id="tools" hidden>
+          <input type="search" id="search" placeholder="Tìm file, thư mục, nội dung, thiết bị…" aria-label="Tìm kiếm">
+          <button id="zip" data-icon="down">Tải tất cả (.zip)</button>
+        </div>
+        <div id="items"></div>
+      </section>
+    </div>
+  </div>
+
+  <section id="toolPanel" hidden>
+    <button id="hideTools" class="plain" data-icon="back">Gửi và nhận</button>
+    <p id="feedback" role="status"></p>
+
+    <div hidden class="toolPage" id="net">
+      <h2>Thiết bị và quyền truy cập</h2>
+      <p id="diagBox"></p>
+      <button class="wide" id="integrate">Thêm vào Send to</button>
+      <div id="rights"></div>
+    </div>
+
+    <div hidden class="toolPage" id="clipboard">
+      <h2>Clipboard và lịch sử văn bản</h2>
+      <p>Dán nội dung bên dưới để gửi nhanh đến <b id="clipTarget"></b>. Có thể nhấn Ctrl+V ở màn hình chính để gửi ảnh chụp màn hình.</p>
+      <textarea rows="3" id="clip" maxlength="20000" placeholder="Dán văn bản hoặc đường dẫn"></textarea>
+      <div class="row">
+        <button id="clipRead">Dán từ máy này</button>
+        <button id="clipSend" class="primary">Gửi</button>
+      </div>
+      <div id="clips"></div>
+    </div>
+
+    <div hidden class="toolPage" id="library">
+      <h2>Thư mục dùng chung</h2>
+      <p>Mở thư mục để xem trước, tải từng file hoặc đóng gói ZIP toàn bộ thư mục con.</p>
+      <p id="libHint"></p>
+      <div class="row wrap">
+        <button id="openShared">Mở trên PC</button>
+        <button id="libZip" class="primary" data-icon="down">Tải thư mục hiện tại</button>
+        <button id="libUp">Lùi một cấp</button>
+        <button id="libRefresh">Làm mới</button>
+        <button id="libPut">Tải lên</button>
+      </div>
+      <input hidden id="sharedFiles" type="file" multiple>
+      <div id="libRows"></div>
+    </div>
+
+    <div hidden class="toolPage" id="backup">
+      <h2>Sao lưu ảnh và video</h2>
+      <p>Chọn ảnh/video để lưu tự động trên PC theo tháng. Hệ thống tự lọc trùng SHA-256 trong cùng định danh thiết bị.</p>
+      <div class="row wrap">
+        <button id="backupPick" class="primary" data-icon="cloud">Chọn ảnh và video</button>
+        <button id="backupOpen">Mở bản sao lưu</button>
+      </div>
+      <input hidden multiple type="file" accept="image/*,video/*" id="photos">
+    </div>
+
+    <div hidden class="toolPage" id="speed">
+      <h2>Tốc độ và hàng đợi truyền tải</h2>
+      <div class="speedGrid">
+        <div class="speedCard">
+          <label for="workers">Số file gửi song song</label>
+          <select id="workers" class="wide"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+          <small>Chạy đồng thời nhiều luồng để tăng tốc khi gửi hàng loạt file nhỏ.</small>
+        </div>
+        <div class="speedCard">
+          <label for="limit">Giới hạn mỗi file (MB/s)</label>
+          <input id="limit" type="number" min="0" max="10000" value="0" aria-label="Giới hạn MB mỗi giây">
+          <small>Đặt 0 để dùng toàn bộ băng thông mạng nội bộ.</small>
+        </div>
+      </div>
+      <p class="line">Nếu bị ngắt giữa chừng, chọn lại đúng file trong vòng 7 ngày trên cùng trình duyệt để tiếp tục truyền phần còn lại.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="apkPanel">
+  <h2>Cài LanDrop cho Android</h2>
+  <p>1. Quét mã QR bên dưới bằng camera điện thoại cùng mạng để tải file APK cài đặt.</p>
+  <div class="qrWrap"><img id="apkQR" width="210" height="210" alt="Tải APK Android" style="width:210px;height:210px;aspect-ratio:1/1"></div>
+  <p id="apkUrl" style="overflow-wrap:anywhere;text-align:center;font-family:var(--p-font-mono);font-size:13px"></p>
+  <p>2. Cài xong, mở LanDrop 3.4 trên điện thoại → Quét mã QR kết nối trên màn hình chính để ghép đôi TLS.</p>
+  <button id="back" class="primary wide">Về màn hình chính</button>
+</dialog>
+
+<dialog id="options">
+  <div class="row spread">
+    <h2>Cài đặt</h2>
+    <button class="plain" id="close">Đóng</button>
+  </div>
+  <label>Tên thiết bị<input maxlength="36" id="rename"></label>
+  <button class="primary wide" id="save">Lưu tên</button>
+  <button class="wide" id="theme">Đổi giao diện sáng / tối</button>
+  <div hidden id="admin">
+    <p>Đóng cửa sổ để LanDrop chạy nền ở khay hệ thống.</p>
+    <button id="reset" class="wide">Tạo phiên mới và đổi PIN</button>
+    <button id="quit" class="wide">Thoát LanDrop</button>
+  </div>
+  <p>Dữ liệu truyền trong mạng LAN lưu trực tiếp trên máy chủ.</p>
+</dialog>
+
+<dialog id="previewDialog">
+  <div class="row spread">
+    <h2 id="previewTitle">Xem trước</h2>
+    <button class="plain" id="previewClose">Đóng</button>
+  </div>
+  <div id="previewBody"></div>
+  <div class="row spread wrap">
+    <a id="previewDownload" class="primary" download>Tải xuống</a>
+    <button id="previewCloseBottom" class="plain">Đóng</button>
+  </div>
+</dialog>
+
+<!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
+<section id="toastRg" class="ux u435-rg" aria-label="Thông báo"></section>
+<div id="toast" class="srOnly" role="status" aria-live="polite"></div>
+<script>
+</script>
+</html>

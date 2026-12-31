@@ -1,0 +1,35 @@
+LANDROP  |  PC 3.4 & ANDROID 3.7  |  CHIA SẺ FILE, THƯ MỤC & MÁY CHỦ NỘI BỘ
+
+DÙNG NGAY TRÊN WINDOWS
+1. Mở LanDrop-Windows.exe (hoặc icon LanDrop trên Desktop). Không cần cài Python.
+2. Kết nối máy thứ hai vào cùng mạng Wi-Fi / LAN:
+   • Android 8 trở lên: Cài LanDrop-Android.apk (hoặc bấm Tải ứng dụng Android trên PC và quét QR). Trong app, mở tab Kết nối → Quét mã QR (TLS) hoặc chọn PC tìm thấy cùng mạng và nhập 6 số PIN.
+   • iPhone/iPad hoặc PC khác: Quét QR hoặc mở http://<IP>:8875 và nhập 6 số PIN.
+3. Chọn thiết bị nhận (hoặc Nhiều máy / Mọi thiết bị), rồi chọn file, kéo thả cả thư mục, hoặc gửi văn bản/liên kết.
+4. Đóng cửa sổ trên PC để chạy nền ở khay hệ thống. Chọn Thoát LanDrop từ khay hệ thống hoặc Cài đặt để dừng hẳn.
+
+ĐIỆN THOẠI LÀM MÁY CHỦ (KHÔNG CẦN BẬT PC)
+• Mở tab Máy chủ → bấm Bật Máy chủ (giữ kết nối nền ổn định qua Wi-Fi hoặc Điểm phát Wi-Fi / Hotspot).
+• Màn hình hiện mã QR (chạm để phóng to), mã PIN 6 số, địa chỉ Web http://<IP>:8875 và nút Chia sẻ APK để máy Android khác tải app trực tiếp không cần Internet.
+• Máy tính hoặc điện thoại khác nối vào điện thoại chủ có đầy đủ Web UI giống hệt PC: gửi/nhận file & thư mục, xem trước ảnh/video/PDF, tải ZIP, tìm kiếm và lọc.
+• Quản lý thiết bị & Thư mục chung ngay trên điện thoại: xem danh sách máy đang nối, gửi file/thư mục đích danh từng máy, bật Thư mục chung (Tắt / Chỉ xem / Cho tải lên), chỉnh quyền từng máy hoặc ngắt kết nối máy lạ.
+• Nơi lưu file nhận: Mặc định lưu vào Download/LanDrop (hoặc chọn thư mục riêng). Bấm Tải trên app để lưu thẳng với 1 chạm (hoặc chọn Lưu vào vị trí khác… trong menu).
+
+4 TAB CHÍNH & QUÉT QR NHANH TRÊN ANDROID 3.7 (MATERIAL 3)
+• Kết nối: Quét QR, tự tìm máy cùng mạng, nhập PIN 6 ô, gửi nhanh file/thư mục/văn bản/clipboard tới PC hoặc điện thoại chủ, kèm danh sách hoạt động có ảnh thu nhỏ.
+• Máy chủ: Biến điện thoại thành trạm chia sẻ hai chiều như PC, phát QR/PIN, chia sẻ APK, quản lý thiết bị nối và Thư mục chung.
+• Nút Quét QR ở giữa thanh điều hướng: Mở nhanh máy quét từ mọi tab (tự hỏi xác nhận trước khi ngắt phiên đang kết nối).
+• Tệp tin: Toàn bộ lịch sử trao đổi có tìm kiếm, lọc Tất cả / Nhận / Gửi, xem trước ảnh trực tiếp trong app, tải ZIP, xem từng file trong thư mục, mở file, sao chép hoặc thu hồi.
+• Cài đặt: Đổi tên thiết bị đồng bộ trong mạng, chọn thư mục lưu mặc định, Sáng/Tối/Màu động Material You, sao lưu ảnh về PC và kiểm tra địa chỉ mạng/cổng.
+
+CHIA SẺ TỪ APP KHÁC & TRÊN WEB
+• Trong Thư viện ảnh, Tệp, Zalo hoặc Trình duyệt trên điện thoại, bấm Chia sẻ → chọn LanDrop để gửi ngay nhiều file hoặc văn bản.
+• Trên Web & PC: Kéo thả thư mục/file, Ctrl+V dán ảnh chụp màn hình, xem trước ảnh/video/âm thanh/PDF/text, hàng đợi 1–4 luồng kèm SHA-256, hỗ trợ tua video (HTTP Range 206) và tiếp tục gửi nếu rớt mạng.
+
+NẾU KHÔNG TÌM THẤY MÁY / QR KHÔNG MỞ
+• Kiểm tra hai máy cùng mạng Wi-Fi hoặc bật Điểm phát Wi-Fi (Hotspot) từ điện thoại rồi bấm Làm mới địa chỉ mạng / Tìm lại.
+• Cổng sử dụng: TCP 8875 (HTTP/Web), TCP 8876 (TLS cho Android qua QR), UDP 38875 (tìm thiết bị cùng mạng).
+
+BẢO MẬT & GIẤY PHÉP
+• Kết nối Android tới PC bằng mã QR dùng TLS tự ký ghim vân tay SHA-256. Kết nối Web / PIN / Máy chủ điện thoại dùng HTTP trên mạng nội bộ tin cậy.
+• SHA256.txt dùng kiểm tra tính toàn vẹn file đóng gói.
